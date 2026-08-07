@@ -5,7 +5,6 @@
         <group>
             <file>file:/C:/Users/pamez/OneDrive/Documentos/NetBeansProjects/JavaApplication1/src/javaapplication1/BotasVelocidad.java</file>
             <file>file:/C:/Users/pamez/OneDrive/Documentos/NetBeansProjects/JavaApplication1/src/javaapplication1/VentanaJuego.java</file>
-            <file>file:/C:/Users/pamez/OneDrive/Documentos/NetBeansProjects/JavaApplication1/src/javaapplication1/Heroe.java</file>
             <file>file:/C:/Users/pamez/OneDrive/Documentos/NetBeansProjects/JavaApplication1/src/javaapplication1/Villano.java</file>
             <file>file:/C:/Users/pamez/OneDrive/Documentos/NetBeansProjects/JavaApplication1/src/javaapplication1/PowerUp.java</file>
             <file>file:/C:/Users/pamez/OneDrive/Documentos/NetBeansProjects/JavaApplication1/src/javaapplication1/Metralleta.java</file>
@@ -16,6 +15,9 @@
             <file>file:/C:/Users/pamez/OneDrive/Documentos/NetBeansProjects/JavaApplication1/src/javaapplication1/Obstaculo.java</file>
             <file>file:/C:/Users/pamez/OneDrive/Documentos/NetBeansProjects/JavaApplication1/src/javaapplication1/Botiquin.java</file>
             <file>file:/C:/Users/pamez/OneDrive/Documentos/NetBeansProjects/JavaApplication1/src/javaapplication1/RayoLaser.java</file>
+            <file>file:/C:/Users/pamez/OneDrive/Documentos/NetBeansProjects/JavaApplication1/src/javaapplication1/Minion.java</file>
+            <file>file:/C:/Users/pamez/OneDrive/Documentos/NetBeansProjects/JavaApplication1/src/javaapplication1/Tienda.java</file>
+            <file>file:/C:/Users/pamez/OneDrive/Documentos/NetBeansProjects/JavaApplication1/src/javaapplication1/Heroe.java</file>
         </group>
     </open-files>
 </project-private>
