@@ -72,5 +72,5 @@ El código fuente está organizado dentro del paquete `javaapplication1` mediant
 3. Abre la carpeta del proyecto en VS Code.
 4. Asegúrate de tener los archivos de audio en formato `.wav` en la carpeta raíz del proyecto (junto a la estructura de paquetes).
 5. Abre el archivo `VentanaJuego.java` y haz clic en el botón **Run** (o presiona `F5`) que aparece sobre el método `main`.
-
+---
 ## `Más modos mas adelante...`
