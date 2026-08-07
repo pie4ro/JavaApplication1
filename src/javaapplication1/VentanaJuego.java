@@ -207,7 +207,7 @@ public class VentanaJuego extends JPanel implements KeyListener, ActionListener,
             g.drawString("Tienda de Accesorios", botonTiendaMenu.x + 44, botonTiendaMenu.y + 32);
             
             g.setColor(Color.YELLOW);
-            g.drawString("Monedas: " + Tienda.getMonedas(), 445, 540);
+            g.drawString("Monedas: " + Tienda.getMonedas(), 440, 540);
             
         } else if (estadoJuego == 5) {
             g.setColor(Color.WHITE); g.setFont(new Font("Arial", Font.BOLD, 50));
