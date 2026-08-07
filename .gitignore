@@ -1,0 +1,18 @@
+# Archivos de guardado local del juego
+partida_guardada.txt
+
+# Carpetas de compilación y distribución de Java / NetBeans
+/build/
+/dist/
+/nbproject/private/
+/nbproject/build-impl.xml
+/nbproject/genfiles.properties
+bin/
+
+# Configuración de Visual Studio Code y entornos
+.settings/
+.vscode/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
