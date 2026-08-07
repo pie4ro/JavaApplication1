@@ -57,15 +57,16 @@ public class VentanaJuego extends JPanel implements KeyListener, ActionListener,
     private Random random;
     private ArrayList<Obstaculo> obstaculos;
     
-    private int estadoJuego = 0; 
+    private int estadoJuego = 0; // 0: Menú, 1: Nivel 1, 2: Derrota, 3: Victoria, 4: Nivel 2, 5: Selección Nivel, 6: Tienda
     private boolean contraBot = false; 
     
     private Rectangle botonOpcion1; 
     private Rectangle botonOpcion2; 
     private Rectangle botonTiendaMenu; 
     private Rectangle botonVolverMenu; 
+    private Rectangle botonVolverSeleccionNivel; // --- NUEVO: Botón para volver al menú desde la selección de niveles ---
     
-    // Botones de la Tienda (organizados y desplazados a la derecha para dejar espacio a la vista previa)
+    // Botones de la Tienda
     private Rectangle botonComprarPeluca;
     private Rectangle botonComprarOjos;
     private Rectangle botonComprarTraje;
@@ -93,7 +94,10 @@ public class VentanaJuego extends JPanel implements KeyListener, ActionListener,
         botonTiendaMenu = new Rectangle(350, 450, 300, 50); 
         botonVolverMenu = new Rectangle(350, 650, 300, 50); 
         
-        // Botones de la Tienda a la derecha
+        // --- NUEVO: Posición del botón Volver en la pantalla de selección de nivel ---
+        botonVolverSeleccionNivel = new Rectangle(350, 550, 300, 50);
+        
+        // Coordenadas de los botones de la Tienda
         botonComprarPeluca = new Rectangle(380, 220, 340, 50);
         botonComprarOjos = new Rectangle(380, 290, 340, 50);
         botonComprarTraje = new Rectangle(380, 360, 340, 50);
@@ -207,39 +211,43 @@ public class VentanaJuego extends JPanel implements KeyListener, ActionListener,
             g.drawString("Tienda de Accesorios", botonTiendaMenu.x + 44, botonTiendaMenu.y + 32);
             
             g.setColor(Color.YELLOW);
-            g.drawString("Monedas: " + Tienda.getMonedas(), 440, 540);
+            g.drawString("Monedas: " + Tienda.getMonedas(), 445, 540);
             
         } else if (estadoJuego == 5) {
+            // --- PANTALLA DE SELECCIÓN DE NIVEL ---
             g.setColor(Color.WHITE); g.setFont(new Font("Arial", Font.BOLD, 50));
-            g.drawString("SELECCIONA EL NIVEL", 230, 250);
+            g.drawString("SELECCIONA EL NIVEL", 230, 200);
             
+            // Botón Nivel 1
             g.setColor(Color.DARK_GRAY); g.fillRect(botonOpcion1.x, botonOpcion1.y, botonOpcion1.width, botonOpcion1.height);
             g.setColor(Color.WHITE); g.drawRect(botonOpcion1.x, botonOpcion1.y, botonOpcion1.width, botonOpcion1.height);
             g.setFont(new Font("Arial", Font.BOLD, 30)); g.drawString("Nivel 1", botonOpcion1.x + 102, botonOpcion1.y + 36);
             
+            // Botón Nivel 2
             g.setColor(new Color(150, 0, 0)); g.fillRect(botonOpcion2.x, botonOpcion2.y, botonOpcion2.width, botonOpcion2.height);
             g.setColor(Color.WHITE); g.drawRect(botonOpcion2.x, botonOpcion2.y, botonOpcion2.width, botonOpcion2.height);
             g.setFont(new Font("Arial", Font.BOLD, 30)); g.drawString("Nivel 2", botonOpcion2.x + 102, botonOpcion2.y + 36);
             
+            // --- NUEVO: Botón Volver al Menú debajo del Nivel 1 y 2 ---
+            g.setColor(Color.DARK_GRAY); g.fillRect(botonVolverSeleccionNivel.x, botonVolverSeleccionNivel.y, botonVolverSeleccionNivel.width, botonVolverSeleccionNivel.height);
+            g.setColor(Color.WHITE); g.drawRect(botonVolverSeleccionNivel.x, botonVolverSeleccionNivel.y, botonVolverSeleccionNivel.width, botonVolverSeleccionNivel.height);
+            g.setFont(new Font("Arial", Font.BOLD, 22)); g.drawString("Volver al Menú", botonVolverSeleccionNivel.x + 75, botonVolverSeleccionNivel.y + 32);
+            
         } else if (estadoJuego == 6) {
-            // --- PANTALLA DE TIENDA E INVENTARIO ---
             g.setColor(Color.YELLOW); g.setFont(new Font("Arial", Font.BOLD, 40));
             g.drawString("TIENDA E INVENTARIO", 290, 80);
             
             g.setFont(new Font("Arial", Font.BOLD, 20));
             g.drawString("Monedas: " + Tienda.getMonedas(), 420, 120);
             
-            // --- VISTA PREVIA DEL HÉROE A LA IZQUIERDA (Ubicada limpia sin estorbar arriba) ---
             int pX = 180;
             int pY = 280;
             int pAncho = 90;
             int pAlto = 90;
             
-            // Cuadro contenedor de la vista previa
             g.setColor(Color.DARK_GRAY); g.fillRect(pX - 30, pY - 40, 150, 180);
             g.setColor(Color.WHITE); g.drawRect(pX - 30, pY - 40, 150, 180);
             
-            // Dibujar traje / color base del héroe en vista previa
             if (Tienda.isTrajeEquipado()) {
                 g.setColor(new Color(255, 215, 0)); 
             } else {
@@ -247,7 +255,6 @@ public class VentanaJuego extends JPanel implements KeyListener, ActionListener,
             }
             g.fillRect(pX, pY, pAncho, pAlto);
             
-            // Ojos
             g.setColor(Color.WHITE); 
             g.fillRect(pX + 18, pY + 20, 16, 22); 
             g.fillRect(pX + 54, pY + 20, 16, 22); 
@@ -264,7 +271,6 @@ public class VentanaJuego extends JPanel implements KeyListener, ActionListener,
             g.drawLine(pX + 54, pY + 4, pX + 76, pY + 12); 
             g.drawLine(pX + 54, pY + 6, pX + 76, pY + 14);
             
-            // Peluca
             if (Tienda.isPelucaEquipada()) {
                 g.setColor(new Color(139, 69, 19)); 
                 g.fillOval(pX - 4, pY - 22, 99, 32);
@@ -278,30 +284,24 @@ public class VentanaJuego extends JPanel implements KeyListener, ActionListener,
             
             g.setColor(Color.WHITE); g.setFont(new Font("Arial", Font.BOLD, 14));
             g.drawString("Vista previa", pX + 15, pY + 125);
-            // ------------------------------------------------------------------------------
             
-            // Botones de Artículos / Inventario
             g.setFont(new Font("Arial", Font.BOLD, 16));
             
-            // Artículo 1: Peluca
             g.setColor(Color.DARK_GRAY); g.fillRect(botonComprarPeluca.x, botonComprarPeluca.y, botonComprarPeluca.width, botonComprarPeluca.height);
             g.setColor(Color.WHITE); g.drawRect(botonComprarPeluca.x, botonComprarPeluca.y, botonComprarPeluca.width, botonComprarPeluca.height);
-            String textoPeluca = Tienda.isPelucaComprada() ? (Tienda.isPelucaEquipada() ? "Peluca: EQUIPADA (Click Desequipar)" : "Peluca: INVENTARIO (Click Equipar)") : "Peluca (50 Monedas)";
+            String textoPeluca = Tienda.isPelucaComprada() ? (Tienda.isPelucaEquipada() ? "Peluca: EQUIPADA (Desequipar)" : "Peluca: INVENTARIO (Equipar)") : "Peluca (50 Monedas)";
             g.drawString(textoPeluca, botonComprarPeluca.x + 15, botonComprarPeluca.y + 30);
             
-            // Artículo 2: Ojos Láser
             g.setColor(Color.DARK_GRAY); g.fillRect(botonComprarOjos.x, botonComprarOjos.y, botonComprarOjos.width, botonComprarOjos.height);
             g.setColor(Color.WHITE); g.drawRect(botonComprarOjos.x, botonComprarOjos.y, botonComprarOjos.width, botonComprarOjos.height);
-            String textoOjos = Tienda.isOjosComprados() ? (Tienda.isOjosEquipados() ? "Ojos: EQUIPADOS (Click Desequipar)" : "Ojos: INVENTARIO (Click Equipar)") : "Ojos Láser (30 Monedas)";
+            String textoOjos = Tienda.isOjosComprados() ? (Tienda.isOjosEquipados() ? "Ojos: EQUIPADOS (Desequipar)" : "Ojos: INVENTARIO (Equipar)") : "Ojos Láser (30 Monedas)";
             g.drawString(textoOjos, botonComprarOjos.x + 15, botonComprarOjos.y + 30);
             
-            // Artículo 3: Traje Dorado
             g.setColor(Color.DARK_GRAY); g.fillRect(botonComprarTraje.x, botonComprarTraje.y, botonComprarTraje.width, botonComprarTraje.height);
             g.setColor(Color.WHITE); g.drawRect(botonComprarTraje.x, botonComprarTraje.y, botonComprarTraje.width, botonComprarTraje.height);
-            String textoTraje = Tienda.isTrajeComprado() ? (Tienda.isTrajeEquipado() ? "Traje: EQUIPADO (Click Desequipar)" : "Traje: INVENTARIO (Click Equipar)") : "Traje Dorado (100 Monedas)";
+            String textoTraje = Tienda.isTrajeComprado() ? (Tienda.isTrajeEquipado() ? "Traje: EQUIPADO (Desequipar)" : "Traje: INVENTARIO (Equipar)") : "Traje Dorado (100 Monedas)";
             g.drawString(textoTraje, botonComprarTraje.x + 15, botonComprarTraje.y + 30);
             
-            // Botón Salir
             g.setColor(new Color(150, 0, 0)); g.fillRect(botonSalirTienda.x, botonSalirTienda.y, botonSalirTienda.width, botonSalirTienda.height);
             g.setColor(Color.WHITE); g.drawRect(botonSalirTienda.x, botonSalirTienda.y, botonSalirTienda.width, botonSalirTienda.height);
             g.drawString("Volver al Menú", botonSalirTienda.x + 110, botonSalirTienda.y + 30);
@@ -634,10 +634,13 @@ public class VentanaJuego extends JPanel implements KeyListener, ActionListener,
                 estadoJuego = 6; 
             }
         } else if (estadoJuego == 5) {
+            // --- GESTIÓN DE CLICS EN LA SELECCIÓN DE NIVEL ---
             if (botonOpcion1.contains(e.getPoint())) { 
                 reiniciarJuego(1); estadoJuego = 1; 
             } else if (botonOpcion2.contains(e.getPoint())) {
                 reiniciarJuego(2); estadoJuego = 4; 
+            } else if (botonVolverSeleccionNivel.contains(e.getPoint())) {
+                estadoJuego = 0; // Vuelve al menú principal
             }
         } else if (estadoJuego == 6) {
             if (botonComprarPeluca.contains(e.getPoint())) {
