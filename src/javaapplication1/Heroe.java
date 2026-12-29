@@ -41,43 +41,12 @@ public class Heroe {
 
     // --- MÉTODO DE SONIDO AVANZADO E INDEPENDIENTE ---
     private void reproducirSonido(String rutaArchivo, float decibelios) {
-        new Thread(() -> {
-            try {
-                File archivo = new File(rutaArchivo);
-                AudioInputStream audioIn = AudioSystem.getAudioInputStream(archivo);
-                AudioFormat formato = audioIn.getFormat();
-                
-                if (formato.getSampleSizeInBits() > 16 || formato.getEncoding() != AudioFormat.Encoding.PCM_SIGNED) {
-                    AudioFormat formatoConvertido = new AudioFormat(
-                        AudioFormat.Encoding.PCM_SIGNED,
-                        formato.getSampleRate(),
-                        16, 
-                        formato.getChannels(),
-                        formato.getChannels() * 2,
-                        formato.getSampleRate(),
-                        false
-                    );
-                    audioIn = AudioSystem.getAudioInputStream(formatoConvertido, audioIn);
-                }
-                
-                Clip clip = AudioSystem.getClip();
-                clip.open(audioIn);
-                
-                try {
-                    FloatControl controlVolumen = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
-                    controlVolumen.setValue(decibelios); 
-                } catch (Exception e) {}
-                
-                clip.start();
-            } catch (Exception ex) {
-                System.out.println("No se pudo reproducir el sonido (" + rutaArchivo + "): " + ex.getMessage());
-            }
-        }).start();
+        GestorAudio.reproducir(rutaArchivo, decibelios);
     }
     
     // Método específico para reproducir la metralleta
     public void reproducirSonidoMetralleta() {
-        reproducirSonido("ametralladora.wav", -40.0f); 
+        reproducirSonido("ametralladora.wav", -18.0f); 
     }
     
     // --- NUEVO: Método específico para reproducir el sonido de velocidad ---

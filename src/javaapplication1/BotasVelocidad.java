@@ -31,7 +31,7 @@ public class BotasVelocidad {
     private void precargarAudio() {
         if (audioCargado) return;
         try {
-            File archivo = new File("fast.wav");
+            File archivo = GestorAudio.resolverArchivo("fast.wav");
             AudioInputStream audioIn = AudioSystem.getAudioInputStream(archivo);
             AudioFormat formato = audioIn.getFormat();
             

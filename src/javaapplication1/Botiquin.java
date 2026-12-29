@@ -32,7 +32,7 @@ public class Botiquin {
     private void precargarAudio() {
         if (audioCargado) return;
         try {
-            File archivo = new File("curacion.wav");
+            File archivo = GestorAudio.resolverArchivo("curacion.wav");
             AudioInputStream audioIn = AudioSystem.getAudioInputStream(archivo);
             AudioFormat formato = audioIn.getFormat();
             
